@@ -62,3 +62,10 @@ test('MINUS20 takes $20 off from $100 and nothing below', () => {
   assert.doesNotThrow(() => applyDiscount(below, 'MINUS20'));
   assert.equal(total(below), 9999);
 });
+
+test('an unknown code fails with Unknown discount code and keeps the total', () => {
+  // AC-5: SUMMER5 on a $50.00 cart raises the error and the cart still totals $50.00
+  const cart = addItem(createCart(), 'Hat', 5000);
+  assert.throws(() => applyDiscount(cart, 'SUMMER5'), { message: 'Unknown discount code' });
+  assert.equal(total(cart), 5000);
+});
