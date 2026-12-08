@@ -39,3 +39,10 @@ test('WINTER10 takes 10% off, an empty cart stays $0.00 and no code changes noth
   const plain = addItem(createCart(), 'Hat', 5000);
   assert.equal(total(plain), 5000);
 });
+
+test('WINTER10 rounds the discount down to a whole cent', () => {
+  // AC-2: a $19.99 cart (discount 199.9¢ → 199¢) totals $18.00
+  const cart = addItem(createCart(), 'Socks', 1999);
+  applyDiscount(cart, 'WINTER10');
+  assert.equal(total(cart), 1800);
+});
