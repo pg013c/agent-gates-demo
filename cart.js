@@ -28,7 +28,12 @@ function formatPrice(cents) {
   return `$${(cents / 100).toFixed(2)}`;
 }
 
+const DISCOUNT_CODES = ['WINTER10', 'MINUS20'];
+
 function applyDiscount(cart, code) {
+  if (!DISCOUNT_CODES.includes(code)) {
+    throw new Error('Unknown discount code');
+  }
   cart.discountCode = code;
   return cart;
 }
