@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createCart, addItem, total, formatPrice, applyDiscount } = require('../cart');
+const { createCart, addItem, total, formatPrice, applyDiscount, shipping } = require('../cart');
 
 test('an empty cart totals $0.00', () => {
   assert.equal(total(createCart()), 0);
@@ -68,4 +68,10 @@ test('an unknown code fails with Unknown discount code and keeps the total', () 
   const cart = addItem(createCart(), 'Hat', 5000);
   assert.throws(() => applyDiscount(cart, 'SUMMER5'), { message: 'Unknown discount code' });
   assert.equal(total(cart), 5000);
+});
+
+test('a $20.00 order pays $5.99 shipping', () => {
+  // AC-2: a $20.00 cart pays $5.99
+  const cart = addItem(createCart(), 'Socks', 2000);
+  assert.equal(shipping(cart), 599);
 });

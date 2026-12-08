@@ -38,4 +38,8 @@ function applyDiscount(cart, code) {
   return cart;
 }
 
-module.exports = { createCart, addItem, total, formatPrice, applyDiscount };
+function shipping(cart) {
+  return 0;
+}
+
+module.exports = { createCart, addItem, total, formatPrice, applyDiscount, shipping };
