@@ -39,7 +39,7 @@ function applyDiscount(cart, code) {
 }
 
 function shipping(cart) {
-  return 0;
+  return 599;
 }
 
 module.exports = { createCart, addItem, total, formatPrice, applyDiscount, shipping };
