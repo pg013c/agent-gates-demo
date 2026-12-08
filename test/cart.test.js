@@ -46,3 +46,19 @@ test('WINTER10 rounds the discount down to a whole cent', () => {
   applyDiscount(cart, 'WINTER10');
   assert.equal(total(cart), 1800);
 });
+
+test('MINUS20 takes $20 off from $100 and nothing below', () => {
+  // AC-3: a $100.00 cart totals $80.00, a $150.00 cart totals $130.00
+  const hundred = addItem(createCart(), 'Jacket', 10000);
+  applyDiscount(hundred, 'MINUS20');
+  assert.equal(total(hundred), 8000);
+
+  const hundredFifty = addItem(createCart(), 'Boots', 15000);
+  applyDiscount(hundredFifty, 'MINUS20');
+  assert.equal(total(hundredFifty), 13000);
+
+  // AC-4: a $99.99 cart still totals $99.99, with no error
+  const below = addItem(createCart(), 'Gloves', 9999);
+  assert.doesNotThrow(() => applyDiscount(below, 'MINUS20'));
+  assert.equal(total(below), 9999);
+});
