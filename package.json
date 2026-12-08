@@ -5,6 +5,10 @@
   "description": "A small shopping cart for the agent-gates demo",
   "scripts": {
     "start": "node run.js",
-    "test": "node --test"
+    "test": "node --test",
+    "evidence": "node .gates/gates.mjs evidence",
+    "verify": "node .gates/gates.mjs verify",
+    "show-spec": "sh -c 'cat docs/features/${1:-*}/spec.md' --",
+    "demo": "sh tools/demo.sh"
   }
 }
