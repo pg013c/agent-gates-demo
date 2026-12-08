@@ -39,7 +39,7 @@ function applyDiscount(cart, code) {
 }
 
 function shipping(cart) {
-  return 599;
+  return subtotal(cart) > 5000 ? 0 : 599;
 }
 
 module.exports = { createCart, addItem, total, formatPrice, applyDiscount, shipping };
