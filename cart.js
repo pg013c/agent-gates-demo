@@ -18,6 +18,9 @@ function total(cart) {
   if (cart.discountCode === 'WINTER10') {
     return Math.max(0, sum - Math.floor(sum / 10));
   }
+  if (cart.discountCode === 'MINUS20') {
+    return Math.max(0, sum - (sum >= 10000 ? 2000 : 0));
+  }
   return sum;
 }
 
