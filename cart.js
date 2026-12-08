@@ -16,7 +16,7 @@ function subtotal(cart) {
 function total(cart) {
   const sum = subtotal(cart);
   if (cart.discountCode === 'WINTER10') {
-    return Math.max(0, Math.round(sum * 0.9));
+    return Math.max(0, sum - Math.floor(sum / 10));
   }
   return sum;
 }
