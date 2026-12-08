@@ -75,3 +75,9 @@ test('a $20.00 order pays $5.99 shipping', () => {
   const cart = addItem(createCart(), 'Socks', 2000);
   assert.equal(shipping(cart), 599);
 });
+
+test('an $80.00 order ships free', () => {
+  // AC-1: an $80.00 cart pays $0.00 shipping
+  const cart = addItem(createCart(), 'Jacket', 8000);
+  assert.equal(shipping(cart), 0);
+});
