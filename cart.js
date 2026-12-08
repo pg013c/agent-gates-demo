@@ -9,8 +9,16 @@ function addItem(cart, name, priceCents, quantity = 1) {
   return cart;
 }
 
-function total(cart) {
+function subtotal(cart) {
   return cart.items.reduce((sum, item) => sum + item.priceCents * item.quantity, 0);
+}
+
+function total(cart) {
+  const sum = subtotal(cart);
+  if (cart.discountCode === 'WINTER10') {
+    return Math.max(0, Math.round(sum * 0.9));
+  }
+  return sum;
 }
 
 function formatPrice(cents) {
@@ -18,7 +26,8 @@ function formatPrice(cents) {
 }
 
 function applyDiscount(cart, code) {
-  throw new Error('not implemented');
+  cart.discountCode = code;
+  return cart;
 }
 
 module.exports = { createCart, addItem, total, formatPrice, applyDiscount };
