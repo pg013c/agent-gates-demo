@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createCart, addItem, total, formatPrice } = require('../cart');
+const { createCart, addItem, total, formatPrice, applyDiscount } = require('../cart');
 
 test('an empty cart totals $0.00', () => {
   assert.equal(total(createCart()), 0);
@@ -22,4 +22,20 @@ test('formatPrice shows dollars with two decimals', () => {
   assert.equal(formatPrice(5000), '$50.00');
   assert.equal(formatPrice(1999), '$19.99');
   assert.equal(formatPrice(5), '$0.05');
+});
+
+test('WINTER10 takes 10% off, an empty cart stays $0.00 and no code changes nothing', () => {
+  // AC-1: a $75.00 cart totals $67.50 after WINTER10
+  const cart = addItem(createCart(), 'Scarf', 7500);
+  applyDiscount(cart, 'WINTER10');
+  assert.equal(total(cart), 6750);
+
+  // AC-6: WINTER10 on an empty cart totals $0.00
+  const empty = createCart();
+  applyDiscount(empty, 'WINTER10');
+  assert.equal(total(empty), 0);
+
+  // AC-7: a $50.00 cart with no code totals $50.00
+  const plain = addItem(createCart(), 'Hat', 5000);
+  assert.equal(total(plain), 5000);
 });

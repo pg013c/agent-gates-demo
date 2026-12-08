@@ -17,4 +17,8 @@ function formatPrice(cents) {
   return `$${(cents / 100).toFixed(2)}`;
 }
 
-module.exports = { createCart, addItem, total, formatPrice };
+function applyDiscount(cart, code) {
+  throw new Error('not implemented');
+}
+
+module.exports = { createCart, addItem, total, formatPrice, applyDiscount };
